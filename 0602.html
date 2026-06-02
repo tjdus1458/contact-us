@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - 문의하기</title>
+    <style>
+        /* 기본 스타일 및 레이아웃 정의 */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 40px 20px;
+            color: #334155;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #1e293b;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 15px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* 폼 요소 스타일 */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .required::after {
+            content: " *";
+            color: #ef4444;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-top: 25px;
+            margin-bottom: 25px;
+        }
+
+        .checkbox-group input {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        /* 에러 메시지 스타일 */
+        .error-text {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* 버튼 스타일 */
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* 결과 메시지 박스 */
+        .result-message {
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            margin-top: 20px;
+            display: none;
+            line-height: 1.6;
+        }
+
+        .result-message.success {
+            background-color: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .result-message.error {
+            background-color: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        /* 회사 정보 및 지도 영역 스타일 */
+        .company-info {
+            width: 100%;
+            max-width: 600px;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .company-info h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #1e293b;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .company-info p {
+            margin: 8px 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .map-container {
+            margin-top: 20px;
+            width: 100%;
+            height: 250px;
+            background-color: #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>문의하기 (Contact Us)</h1>
+        <p class="subtitle">궁금한 점이 있으신가요?<br>아래 양식을 작성해 주시면 답변 드리겠습니다.</p>
+
+        <!-- 문의하기 폼 시작 -->
+        <form id="contactForm" novalidate>
+            <div class="form-group">
+                <label for="name" class="required">[이름]</label>
+                <input type="text" id="name" placeholder="이름을 입력하세요">
+                <div class="error-text" id="nameError">이름은 2자 이상 입력해 주세요.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="required">[이메일]</label>
+                <input type="email" id="email" placeholder="예) test@example.com">
+                <div class="error-text" id="emailError">올바른 이메일 형식을 입력해 주세요.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">[전화번호]</label>
+                <input type="text" id="phone" placeholder="전화번호를 입력하세요 (선택)">
+            </div>
+
+            <div class="form-group">
+                <label for="type" class="required">[문의 유형]</label>
+                <select id="type">
+                    <option value="">▼ 선택하세요</option>
+                    <option value="general">일반 문의</option>
+                    <option value="service">서비스 문의</option>
+                    <option value="tech">기술 지원</option>
+                    <option value="partnership">제휴 문의</option>
+                    <option value="quote">견적 요청</option>
+                    <option value="etc">기타</option>
+                </select>
+                <div class="error-text" id="typeError">문의 유형을 선택해 주세요.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="title" class="required">[문의 제목]</label>
+                <input type="text" id="title" placeholder="제목을 입력하세요 (최대 100자)">
+                <div class="error-text" id="titleError">제목을 입력해 주세요 (최대 100자).</div>
+            </div>
+
+            <div class="form-group">
+                <label for="content" class="required">[문의 내용]</label>
+                <textarea id="content" placeholder="상세 문의 내용을 입력하세요 (최소 10자 이상)"></textarea>
+                <div class="error-text" id="contentError">문의 내용은 최소 10자 이상 입력해 주세요.</div>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="agree">
+                <label for="agree" class="required">[개인정보 수집 동의] 동의합니다.</label>
+            </div>
+            <div class="error-text" id="agreeError" style="margin-top: -20px; margin-bottom: 20px;">개인정보 처리 방침에 동의하셔야 제출이 가능합니다.</div>
+
+            <button type="submit" class="btn-submit">[문의 보내기]</button>
+        </form>
+
+        <!-- 제출 결과 메시지 영역 -->
+        <div id="resultMessage" class="result-message"></div>
+    </div>
+
+    <!-- 회사 정보 및 지도 영역 -->
+    <div class="company-info">
+        <h3>회사 정보</h3>
+        <p><strong>주소 :</strong> 서울특별시 성동구 살곶이길 200 (행당동, 한양여자대학교)</p>
+        <p><strong>전화 :</strong> 02-2290-2114</p>
+        <p><strong>이메일 :</strong> contact@hywoman.ac.kr</p>
+
+        <!-- 지도 (Google Maps iframe 예시) -->
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m12!1m3!1d3162.7765275815594!2d127.04237197637841!3d37.560312024467026!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357ca4a0b271d185%3A0x67399cf16b34bdf8!2s%ED%95%9C%EC%96%91%EC%97%AC%EC%9E%90%EB%8C%80%ED%95%99%EA%B5%90!5e0!3m2!1sko!2skr!4v1715320000000!5m2!1sko!2skr" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // 기본 제출 이벤트 방지
+
+            // 입력값 가져오기
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const type = document.getElementById('type').value;
+            const title = document.getElementById('title').value.trim();
+            const content = document.getElementById('content').value.trim();
+            const agree = document.getElementById('agree').checked;
+
+            // 에러 메시지 초기화
+            const errors = document.querySelectorAll('.error-text');
+            errors.forEach(error => error.style.display = 'none');
+            
+            const resultBox = document.getElementById('resultMessage');
+            resultBox.style.display = 'none';
+            resultBox.className = 'result-message';
+
+            let isValid = true;
+
+            // 5. 유효성 검증 로직 구현
+            // 이름 검증 (2자 이상)
+            if (name.length < 2) {
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            }
+
+            // 이메일 검증 (정규식 형식 검사)
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            }
+
+            // 문의 유형 검증 (필수 선택)
+            if (type === "") {
+                document.getElementById('typeError').style.display = 'block';
+                isValid = false;
+            }
+
+            // 제목 검증 (필수 및 최대 100자)
+            if (title.length === 0 || title.length > 100) {
+                document.getElementById('titleError').style.display = 'block';
+                isValid = false;
+            }
+
+            // 문의 내용 검증 (최소 10자 이상)
+            if (content.length < 10) {
+                document.getElementById('contentError').style.display = 'block';
+                isValid = false;
+            }
+
+            // 개인정보 동의 검증
+            if (!agree) {
+                document.getElementById('agreeError').style.display = 'block';
+                isValid = false;
+            }
+
+            // 6. 제출 후 동작 처리
+            if (isValid) {
+                // 성공 시 동작
+                resultBox.classList.add('success');
+                resultBox.innerHTML = "문의가 정상적으로 접수되었습니다.<br><br>담당자가 확인 후<br>영업일 기준 1~2일 내에 답변드리겠습니다.";
+                resultBox.style.display = 'block';
+                
+                // 폼 입력 초기화
+                document.getElementById('contactForm').reset();
+            } else {
+                // 검증 실패 혹은 전송 실패 시 동작 예시 (기획서에 명시된 에러 메시지 팝업)
+                resultBox.classList.add('error');
+                resultBox.innerHTML = "문의 전송 중 오류가 발생했습니다.<br>잠시 후 다시 시도해 주세요.";
+                resultBox.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
